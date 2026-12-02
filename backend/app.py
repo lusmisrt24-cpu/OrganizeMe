@@ -17,24 +17,31 @@ from werkzeug.security import generate_password_hash, check_password_hash
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE = BASE_DIR / "organize_me.db"
+DATABASE = Path(os.environ.get("DATABASE_PATH", str(BASE_DIR / "organize_me.db")))
 
 app = Flask(__name__)
 
 app.config.update(
     SECRET_KEY=os.getenv("SECRET_KEY", "dev-only-change-me"),
     SESSION_COOKIE_HTTPONLY=True,
-    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SAMESITE=os.getenv("SESSION_COOKIE_SAMESITE", "Lax"),
     SESSION_COOKIE_SECURE=os.getenv("SESSION_COOKIE_SECURE", "0") == "1",
 )
 
 
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+frontend_origin = os.getenv("FRONTEND_ORIGIN")
+
+if frontend_origin:
+    allowed_origins.append(frontend_origin.rstrip("/"))
+
 CORS(
     app,
-    origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    origins=allowed_origins,
     supports_credentials=True,
 )
 
@@ -1128,7 +1135,11 @@ def ai_chat():
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 5000)),
+    debug=False
+)
 
   
 
