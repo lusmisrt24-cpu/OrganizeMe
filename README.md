@@ -1,44 +1,74 @@
-# OrganizeMe
+# OrganizeMe ♡
 
-A private personal organizer built with React + Vite, Flask, SQLite, and a lightweight PWA setup.
+A personal organizer and academic assistant designed to make everyday college life easier. OrganizeMe brings your schedule, academics, tasks, reminders, and personal notes together in one place.
 
-## What works in this starter
-- Private account registration and login
-- Password hashing on the backend
-- Session-based authentication
-- Add, view, complete, and delete tasks
-- Pink, cream, and beige responsive dashboard
-- PWA manifest and service-worker registration
+## ✨ Features
 
-This is the foundation. Timetable, exams, attendance, reminders, analytics, and AI will be added in later phases.
+- **Personal Dashboard** – Keep track of your daily activities.
+- **Calendar & Weekly Schedule** – Organize your plans and timetable.
+- **Academic Manager** – Manage subjects, syllabus progress, exams, and attendance.
+- **Task Manager** – Add, track, and complete daily tasks.
+- **Smart Reminders** – Set reminders with browser notifications.
+- **Private Diary** – Write personal notes protected by a PIN.
+- **AI Assistant** – Get academic assistance using a locally running LLM.
+- **Installable PWA** – Access the app like a mobile application.
 
-## Requirements
-- Python 3.10+
-- Node.js 20.19+ or 22.12+
-- VS Code
+## 🛠️ Tech Stack
 
-## 1. Backend setup (PowerShell)
-Open a terminal in the `backend` folder:
+**Frontend**
+- React.js
+- Vite
+- JavaScript
+- CSS
+
+**Backend**
+- Python
+- Flask
+- SQLite
+- Flask-CORS
+
+**AI**
+- Ollama
+- Llama 3.2 (1B)
+
+## 📁 Project Structure
+
+```text
+OrganizeMe/
+├── backend/
+│   ├── app.py
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── public/
+│   └── src/
+├── .gitignore
+└── README.md
+```
+
+## 🚀 Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/lusmisrt24-cpu/OrganizeMe.git
+cd OrganizeMe
+```
+
+### 2. Backend setup
 
 ```powershell
 cd backend
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 Copy-Item .env.example .env
 python app.py
 ```
 
-The API runs at `http://127.0.0.1:5000`.
+### 3. Frontend setup
 
-If PowerShell blocks activation, run this once in that terminal:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-
-## 2. Frontend setup
-Open a second terminal in the project root:
+Open another terminal:
 
 ```powershell
 cd frontend
@@ -46,44 +76,30 @@ npm install
 npm run dev
 ```
 
-Open the local URL Vite prints, usually `http://localhost:5173`.
+Open the local URL provided by Vite.
 
-## 3. First use
-1. Register a private account.
-2. Log in.
-3. Add a task with a title and optional due date.
-4. Mark it complete or delete it.
+### 4. AI Assistant setup
 
-The database is created automatically at `backend/organize_me.db`.
+Install Ollama, download the required model, and start Ollama locally:
 
-## Project structure
-
-```text
-organize-me/
-├── backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── .gitignore
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js
-│   ├── public/
-│   │   ├── manifest.webmanifest
-│   │   ├── sw.js
-│   │   └── icon.svg
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx
-│       └── styles.css
-└── README.md
+```bash
+ollama pull llama3.2:1b
 ```
 
-## Security notes before deployment
-- Change `SECRET_KEY` to a long random value.
-- Set `SESSION_COOKIE_SECURE=1` when using HTTPS.
-- Use HTTPS in production.
-- Add CSRF protection before exposing state-changing endpoints publicly.
-- Back up the SQLite database. For a multi-user production deployment, consider PostgreSQL.
-- The service worker only caches the app shell; it does not cache private API responses.
+The AI assistant requires the backend to be able to access the local Ollama service.
+
+## 🔐 Security
+
+- Password hashing
+- Session-based authentication
+- Private diary PIN protection
+- Environment variables for sensitive configuration
+- Database and environment files excluded from Git
+
+## 💗 About
+
+OrganizeMe is a personal project built to simplify student life by combining productivity, academic organization, and AI assistance in one application.
+
+---
+
+*Built with care ♡*
