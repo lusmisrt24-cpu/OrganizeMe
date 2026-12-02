@@ -1,0 +1,17 @@
+{
+  "name": "OrganizeMe",
+  "short_name": "OrganizeMe",
+  "description": "Your personal schedule and reminder assistant.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf4",
+  "theme_color": "#f8e8e5",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
