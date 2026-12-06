@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Send, Sparkles, Bot, User, Trash2 } from 'lucide-react'
 
-const API = 'http://localhost:5000/api'
+const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api'
 
 const suggestions = [
   'Help me plan my study day',
@@ -160,7 +160,7 @@ export default function AIAssistant() {
       </form>
 
       <p className="ai-footer-note">
-        Powered by your local Llama 3 model
+        Powered by OrganizeMe AI
       </p>
     </div>
   )

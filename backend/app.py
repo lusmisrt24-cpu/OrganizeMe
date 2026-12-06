@@ -1048,6 +1048,7 @@ def delete_reminder(reminder_id):
 
 
     
+
 @app.route("/api/ai/chat", methods=["POST"])
 @login_required
 def ai_chat():
@@ -1095,42 +1096,90 @@ def ai_chat():
     if not academic_context:
         academic_context = "The user has not added any subjects yet."
 
-    payload = {
-        "model": "llama3.2:1b",
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are OrganizeMe AI, a friendly personal academic assistant. "
-                    "Help with exams, subjects, syllabus and study planning. "
-                    "Use the academic information below. Never invent subjects, "
-                    "exams or dates. If information is missing, say so honestly.\n\n"
-                    "USER'S ACADEMIC INFORMATION:\n" + academic_context
-                )
-            },
-            {"role": "user", "content": message}
-        ],
-        "stream": False
-    }
-
-    ollama_request = urllib.request.Request(
-        "http://127.0.0.1:11434/api/chat",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST"
+    system_message = (
+        "You are OrganizeMe AI, a friendly personal academic assistant. "
+        "Help with exams, subjects, syllabus and study planning. "
+        "Use the academic information below. Never invent subjects, "
+        "exams or dates. If information is missing, say so honestly.\n\n"
+        "USER'S ACADEMIC INFORMATION:\n" + academic_context
     )
 
-    try:
-        with urllib.request.urlopen(ollama_request, timeout=120) as response:
-            result = json.loads(response.read().decode("utf-8"))
+    groq_api_key = os.environ.get("GROQ_API_KEY")
 
-        reply = result.get("message", {}).get("content", "")
+    try:
+        if groq_api_key:
+            # Use Groq when deployed or when an API key is configured
+            payload = {
+                "model": "openai/gpt-oss-20b",
+                "messages": [
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": message}
+                ],
+                "temperature": 0.7
+            }
+
+            ai_request = urllib.request.Request(
+    "https://api.groq.com/openai/v1/chat/completions",
+    data=json.dumps(payload).encode("utf-8"),
+    headers={
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {groq_api_key}",
+        "User-Agent": "OrganizeMe/1.0",
+        "Accept": "application/json"
+    },
+    method="POST"
+)
+            with urllib.request.urlopen(ai_request, timeout=60) as response:
+                result = json.loads(response.read().decode("utf-8"))
+
+            reply = result["choices"][0]["message"]["content"]
+
+        else:
+            # Keep using local Ollama when no Groq key is configured
+            payload = {
+                "model": "llama3.2:1b",
+                "messages": [
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": message}
+                ],
+                "stream": False
+            }
+
+            ai_request = urllib.request.Request(
+                "http://127.0.0.1:11434/api/chat",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json"},
+                method="POST"
+            )
+
+            with urllib.request.urlopen(ai_request, timeout=120) as response:
+                result = json.loads(response.read().decode("utf-8"))
+
+            reply = result.get("message", {}).get("content", "")
+
+        if not reply:
+            return jsonify({"error": "The AI returned an empty response."}), 502
+
         return jsonify({"reply": reply})
 
-    except (urllib.error.URLError, TimeoutError):
+    except urllib.error.HTTPError as error:
+        error_details = error.read().decode("utf-8", errors="replace")
+        print("AI API error:", error.code, error_details)
         return jsonify({
-            "error": "Could not connect to Ollama. Make sure Ollama is running."
+            "error": "The AI service returned an error. Please try again."
+        }), 502
+
+    except (urllib.error.URLError, TimeoutError) as error:
+        print("AI connection error:", error)
+        return jsonify({
+            "error": "Could not connect to the AI service. Please try again."
         }), 503
+
+    except Exception as error:
+        print("AI error:", error)
+        return jsonify({
+            "error": "Something went wrong while generating your response."
+        }), 500
 
 
 
