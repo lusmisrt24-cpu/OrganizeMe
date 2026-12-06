@@ -1,105 +1,84 @@
-# OrganizeMe ♡
+# OrganizeMe 🎀
 
-A personal organizer and academic assistant designed to make everyday college life easier. OrganizeMe brings your schedule, academics, tasks, reminders, and personal notes together in one place.
+**Your personal space to plan, organize, and stay productive.**
 
-## ✨ Features
+OrganizeMe is a personal productivity and academic management web application designed to help students manage their daily schedules, tasks, exams, reminders, and personal notes in one place.
 
-- **Personal Dashboard** – Keep track of your daily activities.
-- **Calendar & Weekly Schedule** – Organize your plans and timetable.
-- **Academic Manager** – Manage subjects, syllabus progress, exams, and attendance.
-- **Task Manager** – Add, track, and complete daily tasks.
-- **Smart Reminders** – Set reminders with browser notifications.
-- **Private Diary** – Write personal notes protected by a PIN.
-- **AI Assistant** – Get academic assistance using a locally running LLM.
-- **Installable PWA** – Access the app like a mobile application.
+🌸 **Live Website:** https://organize-me-eight.vercel.app/
 
-## 🛠️ Tech Stack
+## Features
+
+- **Dashboard:** View tasks, progress, and daily activities.
+- **Calendar:** Organize important dates and events.
+- **Schedule:** Manage your daily timetable.
+- **Task Management:** Add, complete, and track tasks.
+- **Academic Management:** Manage subjects, syllabus topics, and exams.
+- **Reminders:** Create and track personal reminders.
+- **Private Diary:** Secure diary with PIN protection.
+- **AI Assistant:** Get personalized study planning and academic guidance using Groq AI.
+- **Authentication:** Private user accounts and login.
+- **Responsive Design:** Designed for desktop and mobile devices.
+
+## Tech Stack
 
 **Frontend**
 - React.js
-- Vite
 - JavaScript
 - CSS
+- Vite
 
 **Backend**
 - Python
 - Flask
 - SQLite
-- Flask-CORS
 
-**AI**
-- Ollama
-- Llama 3.2 (1B)
+**AI Integration**
+- Groq API
+- Llama-compatible AI models
 
-## 📁 Project Structure
+**Deployment**
+- Vercel (Frontend)
+- Railway (Backend)
 
-```text
-OrganizeMe/
-├── backend/
-│   ├── app.py
-│   ├── requirements.txt
-│   └── .env.example
-├── frontend/
-│   ├── public/
-│   └── src/
-├── .gitignore
-└── README.md
-```
+## Run Locally
 
-## 🚀 Run Locally
+1. Clone the repository:
 
-### 1. Clone the repository
+   ```bash
+   git clone https://github.com/lusmisrt24-cpu/OrganizeMe.git
+   ```
 
-```bash
-git clone https://github.com/lusmisrt24-cpu/OrganizeMe.git
-cd OrganizeMe
-```
+2. Navigate to the project folder.
 
-### 2. Backend setup
+3. Install frontend dependencies:
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-python app.py
-```
+   ```bash
+   cd frontend
+   npm install
+   ```
 
-### 3. Frontend setup
+4. Install backend dependencies and configure your environment variables.
 
-Open another terminal:
+5. Start the Flask backend:
 
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+   ```bash
+   cd backend
+   python app.py
+   ```
 
-Open the local URL provided by Vite.
+6. Start the frontend in another terminal:
 
-### 4. AI Assistant setup
+   ```bash
+   cd frontend
+   npm run dev
+   ```
 
-Install Ollama, download the required model, and start Ollama locally:
+## Author
 
-```bash
-ollama pull llama3.2:1b
-```
+**Lusi Mishra**
 
-The AI assistant requires the backend to be able to access the local Ollama service.
-
-## 🔐 Security
-
-- Password hashing
-- Session-based authentication
-- Private diary PIN protection
-- Environment variables for sensitive configuration
-- Database and environment files excluded from Git
-
-## 💗 About
-
-OrganizeMe is a personal project built to simplify student life by combining productivity, academic organization, and AI assistance in one application.
+GitHub: https://github.com/lusmisrt24-cpu
 
 ---
 
-*Built with care ♡*
+Made with care 💗
